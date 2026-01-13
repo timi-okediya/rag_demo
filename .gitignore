@@ -1,0 +1,93 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Environment & secrets
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# Jupyter / notebooks
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# OS / editor noise
+# =========================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Data & RAG artifacts
+# =========================
+
+# Raw downloaded docs (optional: keep if you want reproducibility)
+data/raw/
+
+# Cleaned / processed docs
+data/processed/
+
+# Vector indexes (FAISS / Chroma)
+data/indexes/
+chroma/
+faiss/
+
+# =========================
+# LLM models & caches
+# =========================
+
+# llama.cpp / GGUF models
+models/*.gguf
+models/*.bin
+
+# HuggingFace / sentence-transformers cache
+.cache/
+huggingface/
+hf_cache/
+
+# =========================
+# Gradio
+# =========================
+gradio_cached_examples/
+gradio_temp/
+
+# =========================
+# Evaluation outputs
+# =========================
+eval/results/
+eval/*.jsonl
+
+# =========================
+# Temporary / scratch
+# =========================
+tmp/
+scratch/
