@@ -2,12 +2,11 @@ import faiss
 from llama_index.vector_stores.faiss import FaissVectorStore
 from config import EMBED_DIM
 
-def create_vector_store():
+def create_vector_store(embed_model):
     """
     Create a FAISS vector store.
     """
 
-    index = faiss.IndexFlatL2(EMBED_DIM)
-    return FaissVectorStore(
-        faiss_index=index
-    )
+    dim = len(embed_model.get_text_embedding("dim_check"))
+    index = faiss.IndexFlatL2(dim)
+    return FaissVectorStore(faiss_index=index)

@@ -18,7 +18,7 @@ def main ():
     embed_model = get_embedding_model()
 
     print("Creating vector store...")
-    vector_store = create_vector_store()
+    vector_store = create_vector_store(embed_model)
 
     print("Building index...")
     index = build_index(nodes, embed_model, vector_store)
