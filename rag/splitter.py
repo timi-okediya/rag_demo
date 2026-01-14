@@ -18,3 +18,5 @@ def split_docs(docs):
         docs,
         show_progress=False
     )
+
+    return nodes

@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).parent
 
 DOCS_DIR = BASE_DIR / 'docs'
 DATA_DIR = BASE_DIR / 'data'
-VECTORS_DIR = BASE_DIR / 'vectors'
+VECTOR_DIR = BASE_DIR / 'vectors'
 
 # ======================================================
 # Chunking / Splitting
@@ -22,7 +22,8 @@ TOP_K = 5
 # Embeddings
 # ======================================================
 
-EMBED_MODEL_NAME = 'all_MiniLM-L6-v2'
+# EMBED_MODEL_NAME = '/all_MiniLM-L6-v2'
+EMBED_MODEL_NAME = 'nomic-embed-text'
 EMBED_DIM = 384  # required for FAISS
 
 # ======================================================
