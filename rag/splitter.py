@@ -1,22 +1,22 @@
-from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.node_parser import TokenTextSplitter
 from config import CHUNK_SIZE, CHUNK_OVERLAP
 
 def get_splitter():
     """
-    Returns a sentence-based splitter configured for small local LLMs.
+    Token-based splitter safe for HTML-cleaned Django docs
+    and Ollama embedding models.
     """
-    return SentenceSplitter(
+    return TokenTextSplitter(
         chunk_size=CHUNK_SIZE,
         chunk_overlap=CHUNK_OVERLAP,
     )
 
 def split_docs(docs):
     """
-    Convert documents into chunked nodes.
+    Convert documents into chunked nodes (LlamaIndex-safe).
     """
-    nodes = get_splitter().get_nodes_from_documents(
+    splitter = get_splitter()
+    return splitter.get_nodes_from_documents(
         docs,
-        show_progress=False
+        show_progress=True
     )
-
-    return nodes

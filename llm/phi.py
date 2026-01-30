@@ -1,5 +1,5 @@
 from llama_index.llms.ollama import Ollama
-from config import LLM_MODEL, TEMPERATURE
+from config import TEMPERATURE, REQUEST_TIMEOUT
 
 
 def get_llm():
@@ -7,6 +7,8 @@ def get_llm():
     Load local Phi model via Ollama.
     """
     return Ollama(
-        model=LLM_MODEL,
-        temperature=TEMPERATURE
+        model='phi3:mini',
+        temperature=TEMPERATURE,
+        # request_timeout=REQUEST_TIMEOUT,
+        context_window=2048,
     )

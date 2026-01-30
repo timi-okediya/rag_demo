@@ -1,13 +1,11 @@
-import os
 from rag.loader import load_documents
 from rag.splitter import split_docs
 from rag.embeddings import get_embedding_model
 from rag.vector_store import create_vector_store
 from rag.index import build_index
 
-from config import VECTOR_DIR
 
-def main ():
+def main():
     print("Loading documents...")
     documents = load_documents()
 
@@ -18,16 +16,16 @@ def main ():
     embed_model = get_embedding_model()
 
     print("Creating vector store...")
-    vector_store = create_vector_store(embed_model)
+    vector_store = create_vector_store()
 
     print("Building index...")
-    index = build_index(nodes, embed_model, vector_store)
+    build_index(
+        nodes=nodes,
+        embed_model=embed_model,
+        vector_store=vector_store,
+    )
 
-    print("Persisting index...")
-    os.makedirs(VECTOR_DIR, exist_ok=True)
-    index.storage_context.persist(persist_dir=VECTOR_DIR)
-
-    print("Index built and saved successfully.")
+    print("✅ Index built and persisted successfully.")
 
 
 if __name__ == "__main__":
